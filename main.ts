@@ -7,8 +7,8 @@
 // bought at most 1 SOL in the create slot, exactly two other wallets have
 // bought in so far, and the creator has not sold. It buys 0.10 SOL (capped at
 // 1% of the curve's real SOL, never less than 0.005 SOL) within the first 45
-// slots after creation, then exits the whole position at +20%, at -20%, after
-// 40 slots, or the moment the creator sells. One order per buy, one per sell:
+// slots after creation, then exits the whole position at +30%, at -20%, after
+// 60 slots, or the moment the creator sells. One order per buy, one per sell:
 // splitting an order only burns an extra tx fee per piece and buys nothing.
 //
 // Why this shape (found by sweeping the kit's dev window, 24h of pump.fun
@@ -37,9 +37,9 @@ const MIN_REAL_LAMPORTS = 300_000_000n; // curve must hold >= 0.3 SOL real
 const MAX_REAL_LAMPORTS = 30_000_000_000n; // ... and at most 30 SOL real
 const MAX_CREATOR_BUY_LAMPORTS = 1_000_000_000n; // creator's create-slot buy <= 1 SOL
 const BUYERS_EXACTLY = 2; // exactly two distinct non-creator buyers so far
-const TAKE_PROFIT_BPS = 2000n; // exit at +20% over cost
+const TAKE_PROFIT_BPS = 3000n; // exit at +30% over cost — the winners run past +20%
 const STOP_LOSS_BPS = 2000n; // exit at -20% under cost
-const MAX_HOLD_SLOTS = 40; // never hold past 40 slots
+const MAX_HOLD_SLOTS = 60; // never hold past 60 slots
 const CURVE_FEE_BPS = 125n; // 95 protocol + 30 creator bps on every trade
 const FULL_SLIPPAGE_BPS = 10_000; // buys/sells take whatever price the fill gives
 
