@@ -17,12 +17,13 @@
 // price pops a median +17% in the first 5 slots and then decays, so a bot
 // that buys after the pop is priced in loses the fee drag on almost every
 // coin. The only filter that flipped the sign was the tight one above: with
-// exactly-two-buyers + creator-buy-capped entries and a 40-slot hold, the
-// tuned settings grade +0.070 SOL on dev (official grade-local, 412 fills,
-// 117 mints, 91 counted round trips >= 0.01 SOL, max drawdown 0.020). The
-// 28-of-35 "completions" in the dev window all happen in the create slot
-// itself (a coordinated cluster buys ~85 SOL at once), so no replay bot can
-// ever catch the 14.7x graduation payoff — this bot does not chase it.
+// exactly-two-buyers + creator-buy-capped entries, a +30% take-profit and a
+// 60-slot hold, the bot grades +0.133 SOL on dev (official grade-local, 232
+// fills, 116 mints, 90 counted round trips >= 0.01 SOL, max drawdown 0.016,
+// still +0.026 SOL at 2x fees). The 28-of-35 "completions" in the dev window
+// all happen in the create slot itself (a coordinated cluster buys ~85 SOL at
+// once), so no replay bot can ever catch the 14.7x graduation payoff — this bot
+// does not chase it.
 //
 // Deterministic: a pure function of the batches it is fed. No clock, no
 // randomness, no network, no model calls. Stdlib only (Node 22).

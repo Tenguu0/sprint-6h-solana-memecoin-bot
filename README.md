@@ -16,7 +16,7 @@ A selective launch sniper. It watches every pump.fun launch from its `CreateEven
 - **exactly two** distinct non-creator wallets have bought so far;
 - the creator has **not sold**.
 
-It buys **0.10 SOL** (capped at 1% of the curve's real SOL, never less than 0.005 SOL) in a single order, then exits the whole position at **+20%**, at **−20%**, after **40 slots**, or the moment the creator sells — also a single order. One order per buy, one per sell: splitting an order only burns an extra tx fee per piece and buys nothing.
+It buys **0.10 SOL** (capped at 1% of the curve's real SOL, never less than 0.005 SOL) in a single order, then exits the whole position at **+30%**, at **−20%**, after **60 slots**, or the moment the creator sells — also a single order. One order per buy, one per sell: splitting an order only burns an extra tx fee per piece and buys nothing.
 
 ## Why this shape
 
@@ -26,13 +26,13 @@ Swept on the kit's dev window (24h of pump.fun data, 1,222 coins). The shipped p
 
 | | |
 |---|---|
-| Net PnL | **+0.1121 SOL** (beats hold-cash 0) |
-| Net PnL at 2x fees | +0.0055 SOL |
+| Net PnL | **+0.1327 SOL** (beats hold-cash 0) |
+| Net PnL at 2x fees | +0.0255 SOL |
 | Fills | 232 |
 | Distinct mints | 116 |
 | Counted round trips (≥ 0.01 SOL) | 90 |
-| Max drawdown | 0.017 |
-| Win rate | 22.4% |
+| Max drawdown | 0.016 |
+| Win rate | 24.1% |
 | Valid / deterministic | yes — L1 reproduced |
 | Constraints | fills ✓, mints ✓, drawdown ✓, compliant ✓ |
 
